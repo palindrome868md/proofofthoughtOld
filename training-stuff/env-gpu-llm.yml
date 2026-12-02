@@ -1,0 +1,31 @@
+name: df-parallel-gpu
+
+channels:
+  - conda-forge
+  - nvidia
+  - rapidsai
+  - pytorch
+  - anaconda
+
+dependencies:
+  - python=3.12
+  - jupyterlab=4.4.5
+  - ipywidgets=8.1.7
+  - matplotlib=3.10.3
+  - scikit-learn=1.7.2
+  - pyarrow=20.0.0
+  - cuda-toolkit=12.9
+  - cuda-version=12.9
+  - pytorch=2.9.1
+  - pytorch-gpu=2.9.1
+  - openai=2.6.1
+  - huggingface_hub=1.9.2
+  - z3-solver=4.16.0.0
+  - datasets=3.6.0
+  - peft=0.18.1
+  - accelerate=1.14.0
+  - langchain-huggingface=1.2.2
+  - pip
+  - pip:
+      - transformers==5.3.0
+      - sglang==0.5.10.post1

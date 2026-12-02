@@ -1,0 +1,1517 @@
+2026-11-20 21:10:15,009 - INFO - HTTP Request: GET http://localhost:1434/v1/models "HTTP/1.1 200 OK"
+2026-11-20 21:10:40,562 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:10:40,565 - INFO - Attempt 1/6 for sample 0
+2026-11-20 21:10:40,566 - INFO - compute time (seconds): 24.130505193956196
+2026-11-20 21:10:40,566 - INFO - extracted content: ; Declare sorts
+(declare-sort Person 0)
+
+; Declare functions
+(declare-fun regularly-drinks-coffee (Person) Bool)
+(declare-fun dependent-on-caffeine (Person) Bool)
+(declare-fun want-to-be-addicted-to-caffeine (Person) Bool)
+(declare-fun unaware-that-caffeine-is-drug (Person) Bool)
+(declare-fun student (Person) Bool)
+
+; Declare constants
+(declare-const rina Person)
+
+; Knowledge base: Premise 1 - All people who regularly drink coffee are dependent on caffeine
+(assert (forall ((p Person))
+  (=> (regularly-drinks-coffee p) (dependent-on-caffeine p))))
+
+; Knowledge base: Premise 2 - People regularly drink coffee, or they don't want to be addicted to caffeine, or both
+(assert (forall ((p Person))
+  (or (regularly-drinks-coffee p) (not (want-to-be-addicted-to-caffeine p)))))
+
+; Knowledge base: Premise 3 - No one who doesn't want to be addicted to caffeine is unaware that caffeine is a drug
+(assert (forall ((p Person))
+  (=> (not (want-to-be-addicted-to-caffeine p)) (not (unaware-that-caffeine-is-drug p)))))
+
+; Knowledge base: Premise 4 - Rina is either a student who is unaware that caffeine is a drug, or she is not a student and is aware that caffeine is a drug
+(assert (or (and (student rina) (unaware-that-caffeine-is-drug rina)) (not (student rina) (not (unaware-that-caffeine-is-drug rina)))))
+
+; Knowledge base: Premise 5 - Rina is either a student who is dependent on caffeine, or she is not a student and not dependent on caffeine
+(assert (or (and (student rina) (dependent-on-caffeine rina)) (not (student rina) (not (dependent-on-caffeine rina)))))
+
+; Test: Rina doesn't want to be addicted to caffeine or is unaware that caffeine is a drug
+(assert (or (not (want-to-be-addicted-to-caffeine rina)) (unaware-that-caffeine-is-drug rina)))
+
+; Check satisfiability
+(check-sat)
+(get-model)
+2026-11-20 21:10:40,580 - INFO - Attempt 1/6 for sample 0
+2026-11-20 21:10:40,580 - INFO - Answer: True
+2026-11-20 21:10:40,580 - INFO - Success: True
+2026-11-20 21:10:40,580 - INFO - SAT count: 1
+2026-11-20 21:10:40,581 - INFO - UNSAT count: 0
+2026-11-20 21:10:40,581 - INFO - Output: (error "line 27 column 133: Wrong number of arguments (2) passed to function (declare-fun not (Bool) Bool) 
+arg: (student rina)
+
+arg: (not (unaware-that-caffeine-is-drug rina))")
+(error "line 30 column 117: Wrong number of arguments (2) passed to function (declare-fun not (Bool) Bool) 
+arg: (student rina)
+
+arg: (not (dependent-on-caffeine rina))")
+sat
+(
+  ;; universe for Person:
+  ;;   Person!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Person!val!0 () Person)
+  ;; cardinality constraint:
+  (forall ((x Person)) (= x Person!val!0))
+  ;; -----------
+  (define-fun rina () Person
+    Person!val!0)
+  (define-fun unaware-that-caffeine-is-drug ((x!0 Person)) Bool
+    false)
+  (define-fun want-to-be-addicted-to-caffeine ((x!0 Person)) Bool
+    false)
+  (define-fun regularly-drinks-coffee ((x!0 Person)) Bool
+    false)
+  (define-fun dependent-on-caffeine ((x!0 Person)) Bool
+    false)
+  (define-fun student ((x!0 Person)) Bool
+    false)
+)
+
+2026-11-20 21:10:40,581 - INFO - Error: None
+2026-11-20 21:10:40,581 - INFO - Correct Answer: True
+2026-11-20 21:10:47,189 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:10:47,190 - INFO - Attempt 2/6 for sample 0
+2026-11-20 21:10:47,190 - INFO - compute time (seconds): 6.608512912178412
+2026-11-20 21:10:47,190 - INFO - extracted content: ; Declare sorts
+(declare-sort Person 0)
+
+; Declare functions
+(declare-fun regularly-drinks-coffee (Person) Bool)
+(declare-fun dependent-on-caffeine (Person) Bool)
+(declare-fun want-to-be-addicted-to-caffeine (Person) Bool)
+(declare-fun unaware-that-caffeine-is-drug (Person) Bool)
+(declare-fun student (Person) Bool)
+
+; Declare constants
+(declare-const rina Person)
+
+; Knowledge base: Premise 1 - All people who regularly drink coffee are dependent on caffeine
+(assert (forall ((p Person))
+  (=> (regularly-drinks-coffee p) (dependent-on-caffeine p))))
+
+; Knowledge base: Premise 2 - People regularly drink coffee, or they don't want to be addicted to caffeine, or both
+(assert (forall ((p Person))
+  (or (regularly-drinks-coffee p) (not (want-to-be-addicted-to-caffeine p)))))
+
+; Knowledge base: Premise 3 - No one who doesn't want to be addicted to caffeine is unaware that caffeine is a drug
+(assert (forall ((p Person))
+  (=> (not (want-to-be-addicted-to-caffeine p)) (not (unaware-that-caffeine-is-drug p)))))
+
+; Knowledge base: Premise 4 - Rina is either a student who is unaware that caffeine is a drug, or she is not a student and is aware that caffeine is a drug
+(assert (or (and (student rina) (unaware-that-caffeine-is-drug rina))
+            (and (not (student rina)) (not (unaware-that-caffeine-is-drug rina)))))
+
+; Knowledge base: Premise 5 - Rina is either a student who is dependent on caffeine, or she is not a student and not dependent on caffeine
+(assert (or (and (student rina) (dependent-on-caffeine rina))
+            (and (not (student rina)) (not (dependent-on-caffeine rina)))))
+
+; Test: Rina doesn't want to be addicted to caffeine or is unaware that caffeine is a drug
+(assert (or (not (want-to-be-addicted-to-caffeine rina)) (unaware-that-caffeine-is-drug rina)))
+
+; Check satisfiability
+(check-sat)
+(get-model)
+2026-11-20 21:10:47,203 - INFO - Attempt 2/6 for sample 0
+2026-11-20 21:10:47,203 - INFO - Answer: True
+2026-11-20 21:10:47,203 - INFO - Success: True
+2026-11-20 21:10:47,204 - INFO - SAT count: 1
+2026-11-20 21:10:47,204 - INFO - UNSAT count: 0
+2026-11-20 21:10:47,204 - INFO - Output: sat
+(
+  ;; universe for Person:
+  ;;   Person!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Person!val!0 () Person)
+  ;; cardinality constraint:
+  (forall ((x Person)) (= x Person!val!0))
+  ;; -----------
+  (define-fun rina () Person
+    Person!val!0)
+  (define-fun unaware-that-caffeine-is-drug ((x!0 Person)) Bool
+    false)
+  (define-fun want-to-be-addicted-to-caffeine ((x!0 Person)) Bool
+    false)
+  (define-fun dependent-on-caffeine ((x!0 Person)) Bool
+    false)
+  (define-fun regularly-drinks-coffee ((x!0 Person)) Bool
+    false)
+  (define-fun student ((x!0 Person)) Bool
+    false)
+)
+
+2026-11-20 21:10:47,204 - INFO - Error: None
+2026-11-20 21:10:47,204 - INFO - Correct Answer: True
+2026-11-20 21:10:47,205 - INFO - True positives: 1
+2026-11-20 21:10:47,205 - INFO - True negatives: 0
+2026-11-20 21:10:47,205 - INFO - False positives: 0
+2026-11-20 21:10:47,205 - INFO - False negatives: 0
+2026-11-20 21:10:47,206 - INFO - Failed answers: 0
+2026-11-20 21:11:02,055 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:11:02,056 - INFO - Attempt 1/6 for sample 1
+2026-11-20 21:11:02,056 - INFO - compute time (seconds): 14.850106938974932
+2026-11-20 21:11:02,056 - INFO - extracted content: ; Declare sorts
+(declare-sort Person 0)
+
+; Declare functions
+(declare-fun is-drinking-coffee-regularly (Person) Bool)
+(declare-fun dependent-on-caffeine (Person) Bool)
+(declare-fun want-to-be-addicted-to-caffeine (Person) Bool)
+(declare-fun aware-that-caffeine-is-drug (Person) Bool)
+(declare-fun is-student (Person) Bool)
+
+; Declare constants
+(declare-const rina Person)
+
+; Knowledge base: Premise 1
+(assert (forall ((p Person))
+  (=> (is-drinking-coffee-regularly p) (dependent-on-caffeine p))))
+
+; Knowledge base: Premise 2
+(assert (forall ((p Person))
+  (or (is-drinking-coffee-regularly p)
+      (not (want-to-be-addicted-to-caffeine p)))))
+
+; Knowledge base: Premise 3
+(assert (forall ((p Person))
+  (=> (not (want-to-be-addicted-to-caffeine p)) (aware-that-caffeine-is-drug p))))
+
+; Knowledge base: Premise 4
+(assert (or (and (is-student rina) (not (aware-that-caffeine-is-drug rina)))
+            (and (not (is-student rina)) (aware-that-caffeine-is-drug rina))))
+
+; Knowledge base: Premise 5
+(assert (or (and (is-student rina) (dependent-on-caffeine rina))
+            (and (not (is-student rina)) (not (dependent-on-caffeine rina)))))
+
+; Test: Statement - Rina either doesn't want to be addicted to caffeine or is unaware that caffeine is a drug
+(assert (or (not (want-to-be-addicted-to-caffeine rina))
+            (not (aware-that-caffeine-is-drug rina))))
+
+; Check satisfiability
+(check-sat)
+; Expected: unsat (statement is false given the premises)
+(get-model)
+2026-11-20 21:11:02,069 - INFO - Attempt 1/6 for sample 1
+2026-11-20 21:11:02,069 - INFO - Answer: True
+2026-11-20 21:11:02,070 - INFO - Success: True
+2026-11-20 21:11:02,070 - INFO - SAT count: 1
+2026-11-20 21:11:02,070 - INFO - UNSAT count: 0
+2026-11-20 21:11:02,070 - INFO - Output: sat
+(
+  ;; universe for Person:
+  ;;   Person!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Person!val!0 () Person)
+  ;; cardinality constraint:
+  (forall ((x Person)) (= x Person!val!0))
+  ;; -----------
+  (define-fun rina () Person
+    Person!val!0)
+  (define-fun aware-that-caffeine-is-drug ((x!0 Person)) Bool
+    true)
+  (define-fun want-to-be-addicted-to-caffeine ((x!0 Person)) Bool
+    false)
+  (define-fun is-student ((x!0 Person)) Bool
+    false)
+  (define-fun dependent-on-caffeine ((x!0 Person)) Bool
+    false)
+  (define-fun is-drinking-coffee-regularly ((x!0 Person)) Bool
+    false)
+)
+
+2026-11-20 21:11:02,071 - INFO - Error: None
+2026-11-20 21:11:02,071 - INFO - Correct Answer: True
+2026-11-20 21:11:02,071 - INFO - True positives: 2
+2026-11-20 21:11:02,071 - INFO - True negatives: 0
+2026-11-20 21:11:02,072 - INFO - False positives: 0
+2026-11-20 21:11:02,072 - INFO - False negatives: 0
+2026-11-20 21:11:02,072 - INFO - Failed answers: 0
+2026-11-20 21:11:14,220 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:11:14,221 - INFO - Attempt 1/6 for sample 2
+2026-11-20 21:11:14,221 - INFO - compute time (seconds): 12.148982419865206
+2026-11-20 21:11:14,222 - INFO - extracted content: ; Declare sorts
+(declare-sort Person 0)
+
+; Declare functions
+(declare-fun regularly-drinks-coffee (Person) Bool)
+(declare-fun dependent-on-caffeine (Person) Bool)
+(declare-fun wants-be-addicted-to-caffeine (Person) Bool)
+(declare-fun aware-that-caffeine-is-a-drug (Person) Bool)
+(declare-fun student (Person) Bool)
+
+; Declare constants
+(declare-const Rina Person)
+
+; Knowledge base: Premise 1
+(assert (forall ((p Person))
+  (=> (regularly-drinks-coffee p) (dependent-on-caffeine p))))
+
+; Premise 2
+(assert (forall ((p Person))
+  (or (regularly-drinks-coffee p)
+      (not (wants-be-addicted-to-caffeine p)))))
+
+; Premise 3
+(assert (forall ((p Person))
+  (=> (not (wants-be-addicted-to-caffeine p))
+      (not (aware-that-caffeine-is-a-drug p)))))
+
+; Premise 4
+(assert (forall ((p Person))
+  (=> (= p Rina)
+      (or (and (student p) (not (aware-that-caffeine-is-a-drug p)))
+          (and (not (student p)) (aware-that-caffeine-is-a-drug p))))))
+
+; Premise 5
+(assert (forall ((p Person))
+  (=> (= p Rina)
+      (or (and (student p) (dependent-on-caffeine p))
+          (and (not (student p)) (not (dependent-on-caffeine p)))))))
+
+; Test: Does Rina either regularly drink coffee or is unaware that caffeine is a drug?
+(assert (or (regularly-drinks-coffee Rina)
+            (not (aware-that-caffeine-is-a-drug Rina))))
+
+(check-sat)
+(get-model)
+2026-11-20 21:11:14,260 - INFO - Attempt 1/6 for sample 2
+2026-11-20 21:11:14,260 - INFO - Answer: True
+2026-11-20 21:11:14,261 - INFO - Success: True
+2026-11-20 21:11:14,261 - INFO - SAT count: 1
+2026-11-20 21:11:14,261 - INFO - UNSAT count: 0
+2026-11-20 21:11:14,261 - INFO - Output: sat
+(
+  ;; universe for Person:
+  ;;   Person!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Person!val!0 () Person)
+  ;; cardinality constraint:
+  (forall ((x Person)) (= x Person!val!0))
+  ;; -----------
+  (define-fun Rina () Person
+    Person!val!0)
+  (define-fun aware-that-caffeine-is-a-drug ((x!0 Person)) Bool
+    false)
+  (define-fun regularly-drinks-coffee ((x!0 Person)) Bool
+    true)
+  (define-fun dependent-on-caffeine ((x!0 Person)) Bool
+    true)
+  (define-fun student ((x!0 Person)) Bool
+    true)
+  (define-fun wants-be-addicted-to-caffeine ((x!0 Person)) Bool
+    true)
+)
+
+2026-11-20 21:11:14,262 - INFO - Error: None
+2026-11-20 21:11:14,262 - INFO - Correct Answer: False
+2026-11-20 21:11:14,262 - INFO - True positives: 2
+2026-11-20 21:11:14,262 - INFO - True negatives: 0
+2026-11-20 21:11:14,262 - INFO - False positives: 1
+2026-11-20 21:11:14,263 - INFO - False negatives: 0
+2026-11-20 21:11:14,263 - INFO - Failed answers: 0
+2026-11-20 21:11:41,034 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:11:41,035 - INFO - Attempt 1/6 for sample 3
+2026-11-20 21:11:41,035 - INFO - compute time (seconds): 26.77184189017862
+2026-11-20 21:11:41,035 - INFO - extracted content: ; Declare sorts
+(declare-sort Person 0)
+
+; Declare functions
+(declare-fun is-student (Person) Bool)
+(declare-fun regularly-drink-coffee (Person) Bool)
+(declare-fun dependent-caffeine (Person) Bool)
+(declare-fun want-addicted-caffeine (Person) Bool)
+(declare-fun aware-drug (Person) Bool)
+
+; Declare constants
+(declare-const Rina Person)
+
+; Knowledge base
+(assert (forall ((p Person))
+  (=> (regularly-drink-coffee p) (dependent-caffeine p))))
+
+(assert (forall ((p Person))
+  (or (regularly-drink-coffee p) (not (want-addicted-caffeine p)))))
+
+(assert (forall ((p Person))
+  (=> (not (want-addicted-caffeine p)) (aware-drug p))))
+
+(assert (or (and (is-student Rina) (not (aware-drug Rina)))
+           (not (is-student Rina)) (aware-drug Rina)))
+
+(assert (or (and (is-student Rina) (dependent-caffeine Rina))
+           (not (is-student Rina)) (not (dependent-caffeine Rina)))))
+
+; Test: If the complex condition then the conclusion
+(assert (=> (or (and (not (want-addicted-caffeine Rina)) (not (aware-drug Rina)))
+                (and (want-addicted-caffeine Rina) (aware-drug Rina)))
+           (and (not (want-addicted-caffeine Rina)) (regularly-drink-coffee Rina))))
+
+; Check satisfiability
+(check-sat)
+(get-model)
+2026-11-20 21:11:41,048 - INFO - Attempt 1/6 for sample 3
+2026-11-20 21:11:41,048 - INFO - Answer: True
+2026-11-20 21:11:41,048 - INFO - Success: True
+2026-11-20 21:11:41,049 - INFO - SAT count: 1
+2026-11-20 21:11:41,049 - INFO - UNSAT count: 0
+2026-11-20 21:11:41,049 - INFO - Output: (error "line 28 column 68: invalid command, '(' expected")
+sat
+(
+  ;; universe for Person:
+  ;;   Person!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Person!val!0 () Person)
+  ;; cardinality constraint:
+  (forall ((x Person)) (= x Person!val!0))
+  ;; -----------
+  (define-fun Rina () Person
+    Person!val!0)
+  (define-fun want-addicted-caffeine ((x!0 Person)) Bool
+    false)
+  (define-fun dependent-caffeine ((x!0 Person)) Bool
+    true)
+  (define-fun aware-drug ((x!0 Person)) Bool
+    true)
+  (define-fun regularly-drink-coffee ((x!0 Person)) Bool
+    false)
+  (define-fun is-student ((x!0 Person)) Bool
+    false)
+)
+
+2026-11-20 21:11:41,049 - INFO - Error: None
+2026-11-20 21:11:41,049 - INFO - Correct Answer: True
+2026-11-20 21:11:52,033 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:11:52,034 - INFO - Attempt 2/6 for sample 3
+2026-11-20 21:11:52,034 - INFO - compute time (seconds): 10.983886247035116
+2026-11-20 21:11:52,034 - INFO - extracted content: ; Declare sorts
+(declare-sort Person 0)
+
+; Declare functions
+(declare-fun is-student (Person) Bool)
+(declare-fun regularly-drink-coffee (Person) Bool)
+(declare-fun dependent-caffeine (Person) Bool)
+(declare-fun want-addicted-caffeine (Person) Bool)
+(declare-fun aware-drug (Person) Bool)
+
+; Declare constants
+(declare-const Rina Person)
+
+; Knowledge base
+(assert (forall ((p Person))
+  (=> (regularly-drink-coffee p) (dependent-caffeine p))))
+
+(assert (forall ((p Person))
+  (or (regularly-drink-coffee p) (not (want-addicted-caffeine p)))))
+
+(assert (forall ((p Person))
+  (=> (not (want-addicted-caffeine p)) (aware-drug p))))
+
+(assert (or (and (is-student Rina) (not (aware-drug Rina)))
+           (and (not (is-student Rina)) (aware-drug Rina))))
+
+(assert (or (and (is-student Rina) (dependent-caffeine Rina))
+           (and (not (is-student Rina)) (not (dependent-caffeine Rina)))))
+
+; Test: If the complex condition then the conclusion
+(assert (=> (or (and (not (want-addicted-caffeine Rina)) (not (aware-drug Rina)))
+                (and (want-addicted-caffeine Rina) (aware-drug Rina)))
+           (and (not (want-addicted-caffeine Rina)) (regularly-drink-coffee Rina))))
+
+; Check satisfiability
+(check-sat)
+(get-model)
+2026-11-20 21:11:52,066 - INFO - Attempt 2/6 for sample 3
+2026-11-20 21:11:52,066 - INFO - Answer: True
+2026-11-20 21:11:52,066 - INFO - Success: True
+2026-11-20 21:11:52,067 - INFO - SAT count: 1
+2026-11-20 21:11:52,067 - INFO - UNSAT count: 0
+2026-11-20 21:11:52,067 - INFO - Output: sat
+(
+  ;; universe for Person:
+  ;;   Person!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Person!val!0 () Person)
+  ;; cardinality constraint:
+  (forall ((x Person)) (= x Person!val!0))
+  ;; -----------
+  (define-fun Rina () Person
+    Person!val!0)
+  (define-fun is-student ((x!0 Person)) Bool
+    false)
+  (define-fun dependent-caffeine ((x!0 Person)) Bool
+    false)
+  (define-fun aware-drug ((x!0 Person)) Bool
+    true)
+  (define-fun want-addicted-caffeine ((x!0 Person)) Bool
+    false)
+  (define-fun regularly-drink-coffee ((x!0 Person)) Bool
+    false)
+)
+
+2026-11-20 21:11:52,067 - INFO - Error: None
+2026-11-20 21:11:52,067 - INFO - Correct Answer: True
+2026-11-20 21:11:52,068 - INFO - True positives: 3
+2026-11-20 21:11:52,068 - INFO - True negatives: 0
+2026-11-20 21:11:52,068 - INFO - False positives: 1
+2026-11-20 21:11:52,068 - INFO - False negatives: 0
+2026-11-20 21:11:52,068 - INFO - Failed answers: 0
+2026-11-20 21:11:58,384 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:11:58,385 - INFO - Attempt 1/6 for sample 4
+2026-11-20 21:11:58,385 - INFO - compute time (seconds): 6.316697038942948
+2026-11-20 21:11:58,386 - INFO - extracted content: ; Declare sorts
+(declare-sort Person 0)
+(declare-sort Book 0)
+(declare-sort Year 0)
+
+; Declare functions
+(declare-fun is-choral-conductor (Person) Bool)
+(declare-fun is-czech (Person) Bool)
+(declare-fun published-book-in-year (Person Book Year) Bool)
+
+; Declare constants
+(declare-const miroslav-venhoda Person)
+(declare-const Methods_of_Studying_Gregorian_Chant Book)
+(declare-const year_1946 Year)
+
+; Knowledge base
+
+; Miroslav Venhoda was a Czech choral conductor
+(assert (and (is-choral-conductor miroslav-venhoda) (is-czech miroslav-venhoda)))
+
+; Any choral conductor is a musician
+(declare-fun is-musician (Person) Bool)
+(assert (forall ((p Person))
+  (=> (is-choral-conductor p) (is-musician p))))
+
+; Some musicians love music
+(declare-fun loves-music (Person) Bool)
+(assert (exists ((p Person)) (and (is-musician p) (loves-music p))))
+
+; Miroslav Venhoda published a book in 1946 called Method of Studying Gregorian Chant
+(assert (published-book-in-year miroslav-venhoda Methods_of_Studying_Gregorian_Chant year_1946))
+
+; Test: Is it true that a Czech published a book in 1946?
+(assert (exists ((p Person) (b Book))
+  (and (is-czech p)
+       (is-czech p)
+       (published-book-in-year p b year_1946))))
+(assert (exists ((p Person) (b Book))
+  (and (is-czech p)
+       (published-book-in-year p b year_1946))))
+
+; Check satisfiability
+(check-sat)
+; Expected: sat (true - Miroslav Venhoda is Czech and published a book in 1946)
+(get-model)
+2026-11-20 21:11:58,398 - INFO - Attempt 1/6 for sample 4
+2026-11-20 21:11:58,398 - INFO - Answer: True
+2026-11-20 21:11:58,398 - INFO - Success: True
+2026-11-20 21:11:58,398 - INFO - SAT count: 1
+2026-11-20 21:11:58,399 - INFO - UNSAT count: 0
+2026-11-20 21:11:58,399 - INFO - Output: sat
+(
+  ;; universe for Year:
+  ;;   Year!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Year!val!0 () Year)
+  ;; cardinality constraint:
+  (forall ((x Year)) (= x Year!val!0))
+  ;; -----------
+  ;; universe for Person:
+  ;;   Person!val!0 Person!val!2 Person!val!1 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Person!val!0 () Person)
+  (declare-fun Person!val!2 () Person)
+  (declare-fun Person!val!1 () Person)
+  ;; cardinality constraint:
+  (forall ((x Person))
+          (or (= x Person!val!0) (= x Person!val!2) (= x Person!val!1)))
+  ;; -----------
+  ;; universe for Book:
+  ;;   Book!val!1 Book!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Book!val!1 () Book)
+  (declare-fun Book!val!0 () Book)
+  ;; cardinality constraint:
+  (forall ((x Book)) (or (= x Book!val!1) (= x Book!val!0)))
+  ;; -----------
+  (define-fun Methods_of_Studying_Gregorian_Chant () Book
+    Book!val!0)
+  (define-fun year_1946 () Year
+    Year!val!0)
+  (define-fun miroslav-venhoda () Person
+    Person!val!0)
+  (define-fun is-choral-conductor ((x!0 Person)) Bool
+    true)
+  (define-fun is-musician ((x!0 Person)) Bool
+    true)
+  (define-fun is-czech ((x!0 Person)) Bool
+    true)
+  (define-fun loves-music ((x!0 Person)) Bool
+    true)
+  (define-fun published-book-in-year ((x!0 Person) (x!1 Book) (x!2 Year)) Bool
+    true)
+)
+
+2026-11-20 21:11:58,399 - INFO - Error: None
+2026-11-20 21:11:58,399 - INFO - Correct Answer: True
+2026-11-20 21:11:58,399 - INFO - True positives: 4
+2026-11-20 21:11:58,400 - INFO - True negatives: 0
+2026-11-20 21:11:58,400 - INFO - False positives: 1
+2026-11-20 21:11:58,400 - INFO - False negatives: 0
+2026-11-20 21:11:58,400 - INFO - Failed answers: 0
+2026-11-20 21:12:06,168 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:12:06,169 - INFO - Attempt 1/6 for sample 5
+2026-11-20 21:12:06,169 - INFO - compute time (seconds): 7.76831832411699
+2026-11-20 21:12:06,169 - INFO - extracted content: ; Declare sorts
+(declare-sort Person 0)
+(declare-sort Music_Period 0)
+
+; Declare functions
+(declare-fun is_czech (Person) Bool)
+(declare-fun is_choral_conductor (Person) Bool)
+(declare-fun specializes_in (Person Music_Period) Bool)
+(declare-fun is_renaissance_period (Music_Period) Bool)
+(declare-fun is_baroque_period (Music_Period) Bool)
+(declare-fun is_musician (Person) Bool)
+(declare-fun loves_music (Person) Bool)
+
+; Declare constants
+(declare-const Miroslav_Venhoda Person)
+(declare-const Renaissance Music_Period)
+(declare-const Baroque Music_Period)
+
+; Knowledge base
+(assert (and (is_czech Miroslav_Venhoda) (is_choral_conductor Miroslav_Venhoda)
+    (specializes_in Miroslav_Venhoda Renaissance) (specializes_in Miroslav_Venhoda Baroque)))
+
+; Rule: Any choral conductor is a musician
+(assert (forall ((p Person))
+  (=> (is_choral_conductor p) (is_musician p))))
+
+; Some musicians love music
+(assert (exists ((p Person)) (and (is_musician p) (loves_music p))))
+
+; Test: No choral conductor specialized in the performance of Renaissance
+(assert (= (forall ((p Person)) (=> (is_choral_conductor p) (not (specializes_in p Renaissance)))
+           true)))
+
+; Check satisfiability
+(check-sat)
+; Expected: unsat (the statement is FALSE because Miroslav Venhoda is a choral conductor who specializes in Renaissance)
+2026-11-20 21:12:06,181 - INFO - Attempt 1/6 for sample 5
+2026-11-20 21:12:06,182 - INFO - Answer: True
+2026-11-20 21:12:06,182 - INFO - Success: True
+2026-11-20 21:12:06,182 - INFO - SAT count: 1
+2026-11-20 21:12:06,182 - INFO - UNSAT count: 0
+2026-11-20 21:12:06,183 - INFO - Output: (error "line 32 column 15: invalid quantified expression, syntax error: (forall|exists ((<symbol> <sort>)*) <expr>) expected")
+sat
+
+2026-11-20 21:12:06,183 - INFO - Error: None
+2026-11-20 21:12:06,183 - INFO - Correct Answer: False
+2026-11-20 21:12:11,028 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:12:11,029 - INFO - Attempt 2/6 for sample 5
+2026-11-20 21:12:11,029 - INFO - compute time (seconds): 4.845906167989597
+2026-11-20 21:12:11,030 - INFO - extracted content: ; Declare sorts
+(declare-sort Person 0)
+(declare-sort Music_Period 0)
+
+; Declare functions
+(declare-fun is_czech (Person) Bool)
+(declare-fun is_choral_conductor (Person) Bool)
+(declare-fun specializes_in (Person Music_Period) Bool)
+(declare-fun is_renaissance_period (Music_Period) Bool)
+(declare-fun is_baroque_period (Music_Period) Bool)
+(declare-fun is_musician (Person) Bool)
+(declare-fun loves_music (Person) Bool)
+
+; Declare constants
+(declare-const Miroslav_Venhoda Person)
+(declare-const Renaissance Music_Period)
+(declare-const Baroque Music_Period)
+
+; Knowledge base
+(assert (and (is_czech Miroslav_Venhoda) (is_choral_conductor Miroslav_Venhoda)
+    (specializes_in Miroslav_Venhoda Renaissance) (specializes_in Miroslav_Venhoda Baroque)))
+
+; Rule: Any choral conductor is a musician
+(assert (forall ((p Person))
+  (=> (is_choral_conductor p) (is_musician p))))
+
+; Some musicians love music
+(declare-const person1 Person)
+(assert (and (is_musician person1) (loves_music person1)))
+
+; Test: No choral conductor specialized in the performance of Renaissance
+(assert (forall ((p Person))
+  (=> (is_choral_conductor p) (not (specializes_in p Renaissance)))))
+
+; Check satisfiability
+(check-sat)
+; Expected: unsat (the statement is FALSE because Miroslav Venhoda is a choral conductor who specializes in Renaissance)
+2026-11-20 21:12:11,089 - INFO - Attempt 2/6 for sample 5
+2026-11-20 21:12:11,089 - INFO - Answer: False
+2026-11-20 21:12:11,089 - INFO - Success: True
+2026-11-20 21:12:11,090 - INFO - SAT count: 0
+2026-11-20 21:12:11,090 - INFO - UNSAT count: 1
+2026-11-20 21:12:11,090 - INFO - Output: unsat
+
+2026-11-20 21:12:11,090 - INFO - Error: None
+2026-11-20 21:12:11,090 - INFO - Correct Answer: False
+2026-11-20 21:12:11,091 - INFO - True positives: 4
+2026-11-20 21:12:11,091 - INFO - True negatives: 1
+2026-11-20 21:12:11,091 - INFO - False positives: 1
+2026-11-20 21:12:11,091 - INFO - False negatives: 0
+2026-11-20 21:12:11,091 - INFO - Failed answers: 0
+2026-11-20 21:12:29,426 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:12:29,428 - INFO - Attempt 1/6 for sample 6
+2026-11-20 21:12:29,428 - INFO - compute time (seconds): 18.335900011006743
+2026-11-20 21:12:29,428 - INFO - extracted content: ; Declare sorts
+(declare-sort Entity 0)
+
+; Declare functions
+(declare-fun is-eel (Entity) Bool)
+(declare-fun is-fish (Entity) Bool)
+(declare-fun is-plant (Entity) Bool)
+(declare-fun is-animal (Entity) Bool)
+(declare-fun displayed-in-collection (Entity) Bool)
+(declare-fun is-multicellular (Entity) Bool)
+(declare-fun is-bacteria (Entity) Bool)
+
+; Declare constants
+(declare-const sea-eel Entity)
+
+; Knowledge base (Premises)
+
+; 1. All eels are fish
+(assert (forall ((e Entity)) (=> (is-eel e) (is-fish e))))
+
+; 2. No fish are plants
+(assert (forall ((e Entity)) (=> (is-fish e) (not (is-plant e)))))
+
+; 3. Everything displayed in the collection is either a plant or an animal
+(assert (forall ((e Entity)) (=> (displayed-in-collection e) (or (is-plant e) (is-animal e)))))
+
+; 4. All multicellular animals are not bacteria
+(assert (forall ((e Entity)) (=> (and (is-animal e) (is-multicellular e)) (not (is-bacteria e)))))
+
+; 5. All animals displayed in the collection are multicellular
+(assert (forall ((e Entity)) (=> (and (is-animal e) (displayed-in-collection e)) (is-multicellular e))))
+
+; 6. A sea eel is displayed in the collection
+(assert (displayed-in-collection sea-eel))
+
+; 7. The sea eel is an eel or an animal or not a plant
+(assert (or (is-eel sea-eel) (is-animal sea-eel) (not (is-plant sea-eel))))
+
+; Test Statement: The sea eel is bacteria
+(assert (is-bacteria sea-eel))
+
+; Check satisfiability
+(check-sat)
+(get-model)
+2026-11-20 21:12:29,439 - INFO - Attempt 1/6 for sample 6
+2026-11-20 21:12:29,439 - INFO - Answer: False
+2026-11-20 21:12:29,439 - INFO - Success: True
+2026-11-20 21:12:29,440 - INFO - SAT count: 0
+2026-11-20 21:12:29,440 - INFO - UNSAT count: 1
+2026-11-20 21:12:29,440 - INFO - Output: unsat
+(error "line 44 column 10: model is not available")
+
+2026-11-20 21:12:29,440 - INFO - Error: None
+2026-11-20 21:12:29,441 - INFO - Correct Answer: False
+2026-11-20 21:12:29,441 - INFO - True positives: 4
+2026-11-20 21:12:29,441 - INFO - True negatives: 2
+2026-11-20 21:12:29,441 - INFO - False positives: 1
+2026-11-20 21:12:29,441 - INFO - False negatives: 0
+2026-11-20 21:12:29,442 - INFO - Failed answers: 0
+2026-11-20 21:12:40,929 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:12:40,930 - INFO - Attempt 1/6 for sample 7
+2026-11-20 21:12:40,930 - INFO - compute time (seconds): 11.488097082125023
+2026-11-20 21:12:40,930 - INFO - extracted content: ; Declare sorts
+(declare-sort Creature 0)
+(declare-sort Collection 0)
+
+; Declare functions
+(declare-fun is-eel (Creature) Bool)
+(declare-fun is-fish (Creature) Bool)
+(declare-fun is-plant (Creature) Bool)
+(declare-fun is-animal (Creature) Bool)
+(declare-fun displayed-in (Creature Collection) Bool)
+(declare-fun is-multicellular (Creature) Bool)
+(declare-fun is-bacteria (Creature) Bool)
+
+; Declare constants
+(declare-const the-collection Collection)
+(declare-const sea-eel Creature)
+
+; Knowledge base
+
+; Premise 1: All eels are fish
+(assert (forall ((c Creature))
+  (=> (is-eel c) (is-fish c))))
+
+; Premise 2: No fish are plants
+(assert (forall ((c Creature))
+  (=> (is-fish c) (not (is-plant c)))))
+
+; Premise 3: Everything displayed in the collection is either a plant or an animal
+(assert (forall ((c Creature))
+  (=> (displayed-in c the-collection)
+      (or (is-plant c) (is-animal c)))))
+
+; Premise 4: All multicellular animals are not bacteria
+(assert (forall ((c Creature))
+  (=> (and (is-animal c) (is-multicellular c))
+      (not (is-bacteria c)))))
+
+; Premise 5: All animals displayed in the collection are multicellular
+(assert (forall ((c Creature))
+  (=> (and (is-animal c) (displayed-in c the-collection))
+      (is-multicellular c))))
+
+; Premise 6: A sea eel is displayed in the collection
+(assert (displayed-in sea-eel the-collection))
+
+; Premise 7: The sea eel is an eel or an animal or not a plant
+(assert (or (is-eel sea-eel) (is-animal sea-eel) (not (is-plant sea-eel))))
+
+; Test: Is the sea eel multicellular or is bacteria?
+
+; First, deduce it's multicellular:
+(assert (is-multicellular sea-eel))
+
+; And it's not bacteria (from premise 4, since it's an animal and multicellular):
+(not (is-bacteria sea-eel))
+
+; Full test statement
+(assert (or (is-multicellular sea-eel) (is-bacteria sea-eel)))
+
+; Check satisfiability
+(check-sat)
+(get-model)
+2026-11-20 21:12:40,943 - INFO - Attempt 1/6 for sample 7
+2026-11-20 21:12:40,943 - INFO - Answer: True
+2026-11-20 21:12:40,943 - INFO - Success: True
+2026-11-20 21:12:40,943 - INFO - SAT count: 1
+2026-11-20 21:12:40,944 - INFO - UNSAT count: 0
+2026-11-20 21:12:40,944 - INFO - Output: unsupported
+sat
+(
+  ;; universe for Creature:
+  ;;   Creature!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Creature!val!0 () Creature)
+  ;; cardinality constraint:
+  (forall ((x Creature)) (= x Creature!val!0))
+  ;; -----------
+  ;; universe for Collection:
+  ;;   Collection!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Collection!val!0 () Collection)
+  ;; cardinality constraint:
+  (forall ((x Collection)) (= x Collection!val!0))
+  ;; -----------
+  (define-fun the-collection () Collection
+    Collection!val!0)
+  (define-fun sea-eel () Creature
+    Creature!val!0)
+  (define-fun is-plant ((x!0 Creature)) Bool
+    false)
+  (define-fun is-eel ((x!0 Creature)) Bool
+    false)
+  (define-fun is-multicellular ((x!0 Creature)) Bool
+    true)
+  (define-fun is-fish ((x!0 Creature)) Bool
+    true)
+  (define-fun displayed-in ((x!0 Creature) (x!1 Collection)) Bool
+    true)
+  (define-fun is-bacteria ((x!0 Creature)) Bool
+    false)
+  (define-fun is-animal ((x!0 Creature)) Bool
+    true)
+)
+; not line: 55 position: 27
+
+2026-11-20 21:12:40,944 - INFO - Error: None
+2026-11-20 21:12:40,944 - INFO - Correct Answer: True
+2026-11-20 21:12:40,944 - INFO - True positives: 5
+2026-11-20 21:12:40,945 - INFO - True negatives: 2
+2026-11-20 21:12:40,945 - INFO - False positives: 1
+2026-11-20 21:12:40,945 - INFO - False negatives: 0
+2026-11-20 21:12:40,945 - INFO - Failed answers: 0
+2026-11-20 21:12:50,590 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:12:50,591 - INFO - Attempt 1/6 for sample 8
+2026-11-20 21:12:50,591 - INFO - compute time (seconds): 9.645069146994501
+2026-11-20 21:12:50,591 - INFO - extracted content: ; Declare sorts
+(declare-sort Building 0)
+(declare-sort Place 0)
+(declare-sort Year 0)
+
+; Declare functions
+(declare-fun is-five-story (Building) Bool)
+(declare-fun location (Building) Place)
+(declare-fun built_in (Building) Year)
+
+; Declare constants
+(declare-const Blake_McFall_Company_Building Building)
+(declare-const Emmet_Building Building)
+(declare-const Portland Place)
+(declare-const Oregon Place)
+(declare-const year_1990 Year)
+(declare-const year_1915 Year)
+
+; Knowledge base
+(assert (built_in Blake_McFall_Company_Building year_1990))
+(assert (and (is-five-story Emmet_Building)
+             (= (location Emmet_Building) (list Portland Oregon))))
+(assert (= (built_in Emmet_Building) year_1915))
+(assert (= Blake_McFall_Company_Building Emmet_Building))
+
+; Test: Has a five-story building been built in 1915?
+(assert (and (exists ((b Building)) (is-five-story b)) (= (built_in b) year_1915)))
+
+; Check satisfiability
+(check-sat)
+; Expected: sat (true)
+2026-11-20 21:12:50,615 - INFO - Attempt 1/6 for sample 8
+2026-11-20 21:12:50,616 - INFO - Answer: True
+2026-11-20 21:12:50,616 - INFO - Success: True
+2026-11-20 21:12:50,616 - INFO - SAT count: 1
+2026-11-20 21:12:50,616 - INFO - UNSAT count: 0
+2026-11-20 21:12:50,617 - INFO - Output: (error "line 20 column 58: unknown constant built_in (Building Year) 
+declared: (declare-fun built_in (Building) Year) ")
+(error "line 22 column 63: unknown constant list (Place Place) ")
+(error "line 27 column 69: unknown constant b")
+sat
+
+2026-11-20 21:12:50,617 - INFO - Error: None
+2026-11-20 21:12:50,617 - INFO - Correct Answer: True
+2026-11-20 21:12:57,004 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:12:57,005 - INFO - Attempt 2/6 for sample 8
+2026-11-20 21:12:57,006 - INFO - compute time (seconds): 6.388255966827273
+2026-11-20 21:12:57,006 - INFO - extracted content: ; Declare sorts
+(declare-sort Building 0)
+(declare-sort Year 0)
+
+; Declare functions
+(declare-fun is-five-story (Building) Bool)
+(declare-fun built_in (Building) Year)
+
+; Declare constants
+(declare-const Blake_McFall_Company_Building Building)
+(declare-const Emmet_Building Building)
+(declare-const year_1990 Year)
+(declare-const year_1915 Year)
+
+; Knowledge base
+(assert (built_in Blake_McFall_Company_Building year_1990))
+(assert (is-five-story Emmet_Building))
+(assert (= (built_in Emmet_Building) year_1915))
+(assert (= Blake_McFall_Company_Building Emmet_Building))
+
+; Test: Is a five-story building built in 1915?
+(assert (and (is-five-story Emmet_Building)
+             (= (built_in Emmet_Building) year_1915)))
+
+; Check satisfiability
+(check-sat)
+; Expected: sat (true)
+2026-11-20 21:12:57,017 - INFO - Attempt 2/6 for sample 8
+2026-11-20 21:12:57,017 - INFO - Answer: True
+2026-11-20 21:12:57,017 - INFO - Success: True
+2026-11-20 21:12:57,017 - INFO - SAT count: 1
+2026-11-20 21:12:57,018 - INFO - UNSAT count: 0
+2026-11-20 21:12:57,018 - INFO - Output: (error "line 16 column 58: unknown constant built_in (Building Year) 
+declared: (declare-fun built_in (Building) Year) ")
+sat
+
+2026-11-20 21:12:57,018 - INFO - Error: None
+2026-11-20 21:12:57,018 - INFO - Correct Answer: True
+2026-11-20 21:13:03,018 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:13:03,019 - INFO - Attempt 3/6 for sample 8
+2026-11-20 21:13:03,019 - INFO - compute time (seconds): 6.000190641963854
+2026-11-20 21:13:03,019 - INFO - extracted content: ; Declare sorts
+(declare-sort Building 0)
+(declare-sort Year 0)
+
+; Declare functions
+(declare-fun is-five-story (Building) Bool)
+(declare-fun built_in (Building) Year)
+
+; Declare constants
+(declare-const Blake_McFall_Company_Building Building)
+(declare-const Emmet_Building Building)
+(declare-const year_1990 Year)
+(declare-const year_1915 Year)
+
+; Knowledge base
+(assert (built_in Blake_McFall_Company_Building year_1990))
+(assert (is-five-story Emmet_Building))
+(assert (= (built_in Emmet_Building) year_1915))
+(assert (= Blake_McFall_Company_Building Emmet_Building))
+
+; Test: Is a five-story building built in 1915?
+(assert (and (is-five-story Emmet_Building)
+             (= (built_in Emmet_Building) year_1915)))
+
+; Check satisfiability
+(check-sat)
+; Expected: sat (true)
+2026-11-20 21:13:03,029 - INFO - Attempt 3/6 for sample 8
+2026-11-20 21:13:03,030 - INFO - Answer: True
+2026-11-20 21:13:03,030 - INFO - Success: True
+2026-11-20 21:13:03,030 - INFO - SAT count: 1
+2026-11-20 21:13:03,030 - INFO - UNSAT count: 0
+2026-11-20 21:13:03,030 - INFO - Output: (error "line 16 column 58: unknown constant built_in (Building Year) 
+declared: (declare-fun built_in (Building) Year) ")
+sat
+
+2026-11-20 21:13:03,031 - INFO - Error: None
+2026-11-20 21:13:03,031 - INFO - Correct Answer: True
+2026-11-20 21:13:11,362 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:13:11,363 - INFO - Attempt 4/6 for sample 8
+2026-11-20 21:13:11,363 - INFO - compute time (seconds): 8.332128489855677
+2026-11-20 21:13:11,364 - INFO - extracted content: ; Declare sorts
+(declare-sort Building 0)
+(declare-sort Year 0)
+
+; Declare functions
+(declare-fun is-five-story (Building) Bool)
+(declare-fun built_in (Building) Year)
+
+; Declare constants
+(declare-const Blake_McFall_Company_Building Building)
+(declare-const Emmet_Building Building)
+(declare-const year_1990 Year)
+(declare-const year_1915 Year)
+
+; Knowledge base
+(assert (built_in Blake_McFall_Company_Building year_1990))
+(assert (is-five-story Emmet_Building))
+(assert (= (built_in Emmet_Building) year_1915))
+(assert (= Blake_McFall_Company_Building Emmet_Building))
+
+; Test: Is a five-story building built in 1915?
+(assert (and (is-five-story Emmet_Building)
+             (= (built_in Emmet_Building) year_1915)))
+
+; Check satisfiability
+(check-sat)
+; Expected: sat (true)
+(get-model)
+2026-11-20 21:13:11,374 - INFO - Attempt 4/6 for sample 8
+2026-11-20 21:13:11,374 - INFO - Answer: True
+2026-11-20 21:13:11,374 - INFO - Success: True
+2026-11-20 21:13:11,375 - INFO - SAT count: 1
+2026-11-20 21:13:11,375 - INFO - UNSAT count: 0
+2026-11-20 21:13:11,375 - INFO - Output: (error "line 16 column 58: unknown constant built_in (Building Year) 
+declared: (declare-fun built_in (Building) Year) ")
+sat
+(
+  ;; universe for Building:
+  ;;   Building!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Building!val!0 () Building)
+  ;; cardinality constraint:
+  (forall ((x Building)) (= x Building!val!0))
+  ;; -----------
+  ;; universe for Year:
+  ;;   Year!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Year!val!0 () Year)
+  ;; cardinality constraint:
+  (forall ((x Year)) (= x Year!val!0))
+  ;; -----------
+  (define-fun Blake_McFall_Company_Building () Building
+    Building!val!0)
+  (define-fun year_1915 () Year
+    Year!val!0)
+  (define-fun Emmet_Building () Building
+    Building!val!0)
+  (define-fun year_1990 () Year
+    Year!val!0)
+  (define-fun is-five-story ((x!0 Building)) Bool
+    true)
+  (define-fun built_in ((x!0 Building)) Year
+    Year!val!0)
+)
+
+2026-11-20 21:13:11,375 - INFO - Error: None
+2026-11-20 21:13:11,375 - INFO - Correct Answer: True
+2026-11-20 21:13:18,827 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:13:18,828 - INFO - Attempt 5/6 for sample 8
+2026-11-20 21:13:18,828 - INFO - compute time (seconds): 7.452268715016544
+2026-11-20 21:13:18,828 - INFO - extracted content: ; Declare sorts
+(declare-sort Building 0)
+(declare-sort Year 0)
+
+; Declare functions
+(declare-fun is-five-story (Building) Bool)
+(declare-fun built_in (Building) Year)
+
+; Declare constants
+(declare-const Blake_McFall_Company_Building Building)
+(declare-const Emmet_Building Building)
+(declare-const year_1990 Year)
+(declare-const year_1915 Year)
+
+; Knowledge base
+(assert (built_in Blake_McFall_Company_Building year_1990))
+(assert (is-five-story Emmet_Building))
+(assert (= (built_in Emmet_Building) year_1915))
+(assert (= Blake_McFall_Company_Building Emmet_Building))
+
+; Test: Is a five-story building built in 1915?
+(assert (and (is-five-story Emmet_Building)
+             (= (built_in Emmet_Building) year_1915)))
+
+; Check satisfiability
+(check-sat)
+(get-model)
+2026-11-20 21:13:18,839 - INFO - Attempt 5/6 for sample 8
+2026-11-20 21:13:18,839 - INFO - Answer: True
+2026-11-20 21:13:18,839 - INFO - Success: True
+2026-11-20 21:13:18,840 - INFO - SAT count: 1
+2026-11-20 21:13:18,840 - INFO - UNSAT count: 0
+2026-11-20 21:13:18,840 - INFO - Output: (error "line 16 column 58: unknown constant built_in (Building Year) 
+declared: (declare-fun built_in (Building) Year) ")
+sat
+(
+  ;; universe for Building:
+  ;;   Building!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Building!val!0 () Building)
+  ;; cardinality constraint:
+  (forall ((x Building)) (= x Building!val!0))
+  ;; -----------
+  ;; universe for Year:
+  ;;   Year!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Year!val!0 () Year)
+  ;; cardinality constraint:
+  (forall ((x Year)) (= x Year!val!0))
+  ;; -----------
+  (define-fun Blake_McFall_Company_Building () Building
+    Building!val!0)
+  (define-fun year_1915 () Year
+    Year!val!0)
+  (define-fun Emmet_Building () Building
+    Building!val!0)
+  (define-fun year_1990 () Year
+    Year!val!0)
+  (define-fun is-five-story ((x!0 Building)) Bool
+    true)
+  (define-fun built_in ((x!0 Building)) Year
+    Year!val!0)
+)
+
+2026-11-20 21:13:18,840 - INFO - Error: None
+2026-11-20 21:13:18,840 - INFO - Correct Answer: True
+2026-11-20 21:13:29,964 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:13:29,965 - INFO - Attempt 6/6 for sample 8
+2026-11-20 21:13:29,965 - INFO - compute time (seconds): 11.124275977024809
+2026-11-20 21:13:29,966 - INFO - extracted content: error appears because there's a technical issue with the SMT-LIB 2.0 function declaration syntax. The issue is that `Year` needs to be properly typed as a complete sort declaration, and there may be issues with the underscore in the function name for certain parsers. Let me fix this with properly formatted SMT-LIB code following the exact syntax patterns from the instructions.
+
+```smt2
+; Declare sorts
+(declare-sort Building 0)
+(declare-sort Year 0)
+
+; Declare functions
+(declare-fun is-five-story (Building) Bool)
+(declare-fun built-in (Building) Year)
+
+; Declare constants
+(declare-const Blake_McFall_Company_Building Building)
+(declare-const Emmet_Building Building)
+(declare-const Year_1990 Year)
+(declare-const Year_1915 Year)
+
+; Knowledge base
+(assert (= (built-in Blake_McFall_Company_Building) Year_1990))
+(assert (is-five-story Emmet_Building))
+(assert (= (built-in Emmet_Building) Year_1915))
+(assert (= Blake_McFall_Company_Building Emmet_Building))
+
+; Test: Is a five-story building built in 1915?
+(assert (and (is-five-story Emmet_Building)
+             (= (built-in Emmet_Building) Year_1915)))
+
+; Check satisfiability
+(check-sat)
+2026-11-20 21:13:29,976 - INFO - Attempt 6/6 for sample 8
+2026-11-20 21:13:29,976 - INFO - Answer: True
+2026-11-20 21:13:29,977 - INFO - Success: True
+2026-11-20 21:13:29,977 - INFO - SAT count: 1
+2026-11-20 21:13:29,977 - INFO - UNSAT count: 0
+2026-11-20 21:13:29,977 - INFO - Output: (error "line 1 column 1: invalid command, '(' expected")
+(error "line 1 column 28: unexpected character")
+(error "line 1 column 117: unexpected character")
+(error "line 1 column 122: unexpected character")
+(error "line 3 column 0: unexpected character")
+(error "line 3 column 1: unexpected character")
+(error "line 3 column 2: unexpected character")
+sat
+
+2026-11-20 21:13:29,977 - INFO - Error: None
+2026-11-20 21:13:29,978 - INFO - Correct Answer: True
+2026-11-20 21:13:29,978 - INFO - True positives: 5
+2026-11-20 21:13:29,978 - INFO - True negatives: 2
+2026-11-20 21:13:29,978 - INFO - False positives: 1
+2026-11-20 21:13:29,979 - INFO - False negatives: 0
+2026-11-20 21:13:29,979 - INFO - Failed answers: 1
+2026-11-20 21:13:35,036 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:13:35,037 - INFO - Attempt 1/6 for sample 9
+2026-11-20 21:13:35,037 - INFO - compute time (seconds): 5.057871011085808
+2026-11-20 21:13:35,037 - INFO - extracted content: ; Declare sorts
+(declare-sort Building 0)
+(declare-sort Location 0)
+(declare-sort Person 0)
+(declare-sort Year 0)
+
+; Declare functions
+(declare-fun added-to-national-register (Building Year) Bool)
+(declare-fun num-stories (Building) Int)
+(declare-fun located-in (Building Location) Bool)
+(declare-fun built-in (Building Year) Bool)
+(declare-fun is-other-name-for (Location Location) Bool)
+(declare-fun works-at (Person Building) Bool)
+
+; Declare constants
+(declare-const blake-mcfall-company-building-1 Building)
+(declare-const emmet-building-1 Building)
+(declare-const dartmouth-copyright-1990 Year)
+(declare-const portland-oregon Location)
+(declare-const year-1915 Year)
+(declare-const john Person)
+
+; Knowledge base
+(assert (added-to-national-register blake-mcfall-company-building-1 dartmouth-copyright-1990))
+(assert (= (num-stories emmet-building-1) 5))
+(assert (located-in emmet-building-1 portland-oregon))
+(assert (built-in emmet-building-1 year-1915))
+(assert (is-other-name-for portland-oregon emmet-building-1))
+(assert (works-at john emmet-building-1))
+
+; Test: Is Blake McFall Company Building located in Portland, Oregon?
+(assert (located-in blake-mcfall-company-building-1 portland-oregon))
+
+; Check satisfiability
+(check-sat)
+(get-model)
+2026-11-20 21:13:35,058 - INFO - Attempt 1/6 for sample 9
+2026-11-20 21:13:35,059 - INFO - Answer: True
+2026-11-20 21:13:35,059 - INFO - Success: True
+2026-11-20 21:13:35,059 - INFO - SAT count: 1
+2026-11-20 21:13:35,059 - INFO - UNSAT count: 0
+2026-11-20 21:13:35,060 - INFO - Output: (error "line 28 column 59: unknown constant is-other-name-for (Location Building) 
+declared: (declare-fun is-other-name-for (Location Location) Bool) ")
+sat
+(
+  ;; universe for Building:
+  ;;   Building!val!0 Building!val!1 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Building!val!0 () Building)
+  (declare-fun Building!val!1 () Building)
+  ;; cardinality constraint:
+  (forall ((x Building)) (or (= x Building!val!0) (= x Building!val!1)))
+  ;; -----------
+  ;; universe for Location:
+  ;;   Location!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Location!val!0 () Location)
+  ;; cardinality constraint:
+  (forall ((x Location)) (= x Location!val!0))
+  ;; -----------
+  ;; universe for Person:
+  ;;   Person!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Person!val!0 () Person)
+  ;; cardinality constraint:
+  (forall ((x Person)) (= x Person!val!0))
+  ;; -----------
+  ;; universe for Year:
+  ;;   Year!val!0 Year!val!1 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Year!val!0 () Year)
+  (declare-fun Year!val!1 () Year)
+  ;; cardinality constraint:
+  (forall ((x Year)) (or (= x Year!val!0) (= x Year!val!1)))
+  ;; -----------
+  (define-fun blake-mcfall-company-building-1 () Building
+    Building!val!0)
+  (define-fun emmet-building-1 () Building
+    Building!val!1)
+  (define-fun year-1915 () Year
+    Year!val!1)
+  (define-fun dartmouth-copyright-1990 () Year
+    Year!val!0)
+  (define-fun portland-oregon () Location
+    Location!val!0)
+  (define-fun john () Person
+    Person!val!0)
+  (define-fun works-at ((x!0 Person) (x!1 Building)) Bool
+    true)
+  (define-fun added-to-national-register ((x!0 Building) (x!1 Year)) Bool
+    true)
+  (define-fun num-stories ((x!0 Building)) Int
+    5)
+  (define-fun located-in ((x!0 Building) (x!1 Location)) Bool
+    true)
+  (define-fun built-in ((x!0 Building) (x!1 Year)) Bool
+    true)
+  (define-fun is-other-name-for ((x!0 Location) (x!1 Location)) Bool
+    false)
+)
+
+2026-11-20 21:13:35,060 - INFO - Error: None
+2026-11-20 21:13:35,060 - INFO - Correct Answer: True
+2026-11-20 21:13:39,542 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:13:39,543 - INFO - Attempt 2/6 for sample 9
+2026-11-20 21:13:39,544 - INFO - compute time (seconds): 4.483260134933516
+2026-11-20 21:13:39,544 - INFO - extracted content: ; Declare sorts
+(declare-sort Building 0)
+(declare-sort Location 0)
+(declare-sort Person 0)
+(declare-sort Year 0)
+
+; Declare functions
+(declare-fun added-to-national-register (Building Year) Bool)
+(declare-fun num-stories (Building) Int)
+(declare-fun located-in (Building Location) Bool)
+(declare-fun built-in (Building Year) Bool)
+(declare-fun is-other-name-for (Building Building) Bool)
+(declare-fun works-at (Person Building) Bool)
+
+; Declare constants
+(declare-const blake-mcfall-company-building-1 Building)
+(declare-const emmet-building-1 Building)
+(declare-const dartmouth-copyright-1990 Year)
+(declare-const portland-oregon Location)
+(declare-const year-1915 Year)
+(declare-const john Person)
+
+; Knowledge base
+(assert (added-to-national-register blake-mcfall-company-building-1 dartmouth-copyright-1990))
+(assert (= (num-stories emmet-building-1) 5))
+(assert (located-in emmet-building-1 portland-oregon))
+(assert (built-in emmet-building-1 year-1915))
+(assert (is-other-name-for emmet-building-1 blake-mcfall-company-building-1))
+(assert (works-at john emmet-building-1))
+
+; Test: Is Blake McFall Company Building located in Portland, Oregon?
+(assert (located-in blake-mcfall-company-building-1 portland-oregon))
+
+; Check satisfiability
+(check-sat)
+(get-model)
+2026-11-20 21:13:39,556 - INFO - Attempt 2/6 for sample 9
+2026-11-20 21:13:39,556 - INFO - Answer: True
+2026-11-20 21:13:39,557 - INFO - Success: True
+2026-11-20 21:13:39,557 - INFO - SAT count: 1
+2026-11-20 21:13:39,557 - INFO - UNSAT count: 0
+2026-11-20 21:13:39,558 - INFO - Output: sat
+(
+  ;; universe for Building:
+  ;;   Building!val!0 Building!val!1 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Building!val!0 () Building)
+  (declare-fun Building!val!1 () Building)
+  ;; cardinality constraint:
+  (forall ((x Building)) (or (= x Building!val!0) (= x Building!val!1)))
+  ;; -----------
+  ;; universe for Location:
+  ;;   Location!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Location!val!0 () Location)
+  ;; cardinality constraint:
+  (forall ((x Location)) (= x Location!val!0))
+  ;; -----------
+  ;; universe for Person:
+  ;;   Person!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Person!val!0 () Person)
+  ;; cardinality constraint:
+  (forall ((x Person)) (= x Person!val!0))
+  ;; -----------
+  ;; universe for Year:
+  ;;   Year!val!0 Year!val!1 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Year!val!0 () Year)
+  (declare-fun Year!val!1 () Year)
+  ;; cardinality constraint:
+  (forall ((x Year)) (or (= x Year!val!0) (= x Year!val!1)))
+  ;; -----------
+  (define-fun blake-mcfall-company-building-1 () Building
+    Building!val!0)
+  (define-fun emmet-building-1 () Building
+    Building!val!1)
+  (define-fun year-1915 () Year
+    Year!val!1)
+  (define-fun dartmouth-copyright-1990 () Year
+    Year!val!0)
+  (define-fun portland-oregon () Location
+    Location!val!0)
+  (define-fun john () Person
+    Person!val!0)
+  (define-fun works-at ((x!0 Person) (x!1 Building)) Bool
+    true)
+  (define-fun added-to-national-register ((x!0 Building) (x!1 Year)) Bool
+    true)
+  (define-fun num-stories ((x!0 Building)) Int
+    5)
+  (define-fun located-in ((x!0 Building) (x!1 Location)) Bool
+    true)
+  (define-fun built-in ((x!0 Building) (x!1 Year)) Bool
+    true)
+  (define-fun is-other-name-for ((x!0 Building) (x!1 Building)) Bool
+    true)
+)
+
+2026-11-20 21:13:39,558 - INFO - Error: None
+2026-11-20 21:13:39,558 - INFO - Correct Answer: True
+2026-11-20 21:13:39,558 - INFO - True positives: 6
+2026-11-20 21:13:39,558 - INFO - True negatives: 2
+2026-11-20 21:13:39,559 - INFO - False positives: 1
+2026-11-20 21:13:39,559 - INFO - False negatives: 0
+2026-11-20 21:13:39,559 - INFO - Failed answers: 1
+2026-11-20 21:13:59,074 - INFO - HTTP Request: POST http://localhost:1434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-20 21:13:59,075 - INFO - Attempt 1/6 for sample 10
+2026-11-20 21:13:59,076 - INFO - compute time (seconds): 19.51610726886429
+2026-11-20 21:13:59,076 - INFO - extracted content: ; Declare sorts
+(declare-sort Person 0)
+(declare-sort Organization 0)
+(declare-sort Country 0)
+
+; Declare functions
+(declare-fun is-british-politician (Person) Bool)
+(declare-fun sat-in-house-of-commons (Person) Bool)
+(declare-fun attended (Person Organization) Bool)
+(declare-fun is-high-school (Organization) Bool)
+(declare-fun is-university (Organization) Bool)
+(declare-fun located-in (Organization Country) Bool)
+(declare-fun supported (Person Organization) Bool)
+(declare-fun got-seat-in-parliament (Person) Bool)
+
+; Declare constants
+(declare-const William-Dickinson Person)
+(declare-const Westminster-School Organization)
+(declare-const University-of-Edinburgh Organization)
+(declare-const Portland-Whigs Organization)
+(declare-const United-Kingdom Country)
+
+; Knowledge base
+(assert (and (is-british-politician William-Dickinson) (sat-in-house-of-commons William-Dickinson)))
+(assert (and (attended William-Dickinson Westminster-School) (is-high-school Westminster-School)))
+(assert (and (attended William-Dickinson University-of-Edinburgh) (is-university University-of-Edinburgh) (located-in University-of-Edinburgh United-Kingdom)))
+(assert (supported William-Dickinson Portland-Whigs))
+
+; Rule: People who supported the Portland Whigs did not get a seat in the Parliament
+(assert (forall ((p Person))
+  (=> (supported p Portland-Whigs)
+      (not (got-seat-in-parliament p)))))
+
+; Test: William Dickinson did not get a seat in Parliament
+(assert (not (got-seat-in-parliament William-Dickinson)))
+
+; Check satisfiability
+(check-sat)
+(get-model)
+2026-11-20 21:13:59,088 - INFO - Attempt 1/6 for sample 10
+2026-11-20 21:13:59,089 - INFO - Answer: True
+2026-11-20 21:13:59,089 - INFO - Success: True
+2026-11-20 21:13:59,089 - INFO - SAT count: 2
+2026-11-20 21:13:59,089 - INFO - UNSAT count: 0
+2026-11-20 21:13:59,089 - INFO - Output: sat
+(
+  ;; universe for Country:
+  ;;   Country!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Country!val!0 () Country)
+  ;; cardinality constraint:
+  (forall ((x Country)) (= x Country!val!0))
+  ;; -----------
+  ;; universe for Person:
+  ;;   Person!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Person!val!0 () Person)
+  ;; cardinality constraint:
+  (forall ((x Person)) (= x Person!val!0))
+  ;; -----------
+  ;; universe for Organization:
+  ;;   Organization!val!0 Organization!val!1 Organization!val!2 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun Organization!val!0 () Organization)
+  (declare-fun Organization!val!1 () Organization)
+  (declare-fun Organization!val!2 () Organization)
+  ;; cardinality constraint:
+  (forall ((x Organization))
+          (or (= x Organization!val!0)
+              (= x Organization!val!1)
+              (= x Organization!val!2)))
+  ;; -----------
+  (define-fun United-Kingdom () Country
+    Country!val!0)
+  (define-fun Portland-Whigs () Organization
+    Organization!val!2)
+  (define-fun University-of-Edinburgh () Organization
+    Organization!val!1)
+  (define-fun William-Dickinson () Person
+    Person!val!0)
+  (define-fun Westminster-School () Organization
+    Organization!val!0)
+  (define-fun located-in ((x!0 Organization) (x!1 Country)) Bool
+    true)
+  (define-fun is-british-politician ((x!0 Person)) Bool
+    true)
+  (define-fun sat-in-house-of-commons ((x!0 Person)) Bool
+    true)
+  (define-fun attended ((x!0 Person) (x!1 Organization)) Bool
+    true)
+  (define-fun is-high-school ((x!0 Organization)) Bool
+    true)
+  (define-fun supported ((x!0 Person) (x!1 Organization)) Bool
+    true)
+  (define-fun is-university ((x!0 Organization)) Bool
+    true)
+  (define-fun got-seat-in-parliament ((x!0 Person)) Bool
+    false)
+)
+
+2026-11-20 21:13:59,090 - INFO - Error: None
+2026-11-20 21:13:59,090 - INFO - Correct Answer: True
